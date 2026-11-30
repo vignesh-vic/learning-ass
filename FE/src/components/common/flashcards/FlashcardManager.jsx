@@ -90,6 +90,23 @@ const FlashcardManager = ({ documentId }) => {
   }
 
   const handleToggleStar = async (cardId) => {
+    try {
+      await flascardService.toggleStar(cardId)
+      const updatedSets = flashcardSets.map((set)=>{
+        if(set._id===selectedSet._id){
+          const updatedCards=set.cards.map((card)=>
+          card._id===cardId ?   {...card, isStarred: !card.isStarred}:card
+          )
+          return {...set, cards:updatedCards}
+        }
+        return set
+      })
+      setFlashcardSets(updatedSets)
+      setSelectedSet(updatedSets.find((set)=>set._id===selectedSet._id))
+      toast.success("Flashcard starred status updated!")
+    } catch (error) {
+      toast.error("Failed to upload star status")
+    }
 
   }
 
@@ -104,8 +121,14 @@ const FlashcardManager = ({ documentId }) => {
     setDeleting(true)
     try {
       await flascardService.deleteFlashcardSet(setToDelete._id)
+      toast.success("Flashcard set deleted successfully!")
+      setIsDeleteModelOpen(false)
+      setSetToDelete(null)
+      fetchFlashcardSets()
     } catch (error) {
-      
+      toast.error(error.message || "Failed to delete flashcard set.")
+    }finally{
+      setDeleting(false)
     }
   }
 
@@ -116,7 +139,70 @@ const FlashcardManager = ({ documentId }) => {
   }
 
   const renderFlashcardViewer = () => {
+    const currentCard = selectedSet?.cards[currentCardIndex]
+    console.log({ currentCard });
 
+return (
+  <div className="space-y-8">
+
+    <button
+    onClick={()=>setSelectedSet(null)}
+    className="group inline-flex items-center gap-2 text-sm font-medium text-slate-600 hover:text-emerald-600 transition-colors duration-200 "
+    >
+
+      <ArrowLeft
+      className="w-4 h-4 group-hover:-translate-x-1  transition-transform duration-200"
+      strokeWidth={2}
+      />
+      Back to Sets
+
+    </button>
+    <div className="flex flex-col items-center space-y-8">
+      <div className="w-full max-w-2xl">
+        <FlashCard
+          flashcard={currentCard}
+          onToggleStar={handleToggleStar}
+        />
+      </div>
+      <div className="flex items-center gap-6">
+        <button
+        onClick={handlePrevCard}
+        disabled={selectedSet.cards.length<=1}
+        className="group flex items-center gap-2 px-5 h-11 bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium text-sm rounded-xl  transition-all duration-200 disabled:opacity-40  disabled:cursor-not-allowed disabled:hover:bg-slate-100"
+        >
+          <ChevronLeft
+          className="w-4 h-4 group-hover:-translate-x-0.5 transition-transform duration-200"
+        strokeWidth={2.5}
+          />
+          Previous
+
+        </button>
+        <div className="px-4 py-2 bg-slate-50 rounded-lg border border-slate-200">
+          <span className="text-sm font-semibold text-slate-700">
+            {currentCardIndex+1}
+            <span className="text-slate-400 font-normal">
+              /
+            </span>
+            {selectedSet.cards.length}
+          </span>
+        </div>
+      <button
+        onClick={HandleNextCard}
+        disabled={selectedSet.cards.length <= 1}
+          className='group flex items-center gap-2 px-5 h-11 bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium  text-sm rounded-xl transition-all duration-200 disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-slate-100'
+      >
+        <ChevronRight
+          className="w-4 h-4 group-hover:translate-x-0.5 transition-transform duration-200"
+          strokeWidth={2.5}
+        />
+        Next
+
+      </button>
+      </div>
+    </div>
+  </div>
+
+)
   }
 
   const renderSetList = () => {
@@ -247,7 +333,7 @@ const FlashcardManager = ({ documentId }) => {
     <>
       <div className="bg-white/80 backdrop-blur-xl border border-slate-200/60 rounded-3xl shadow-xl shadow-slate-200/50 p-8">
         {selectedSet ? renderFlashcardViewer() : renderSetList()}
-      </div>;
+      </div>
 
       <Model
 
