@@ -24,6 +24,7 @@ console.log({flashcard});
       >
 
         <div
+        className='absolute  inset-0  w-full h-full bg-white/80 backdrop-blur-xl  border-2 border-slate-200/60 p-8  flex  flex-col justify-between'
           style={{
             backfaceVisibility: "hidden",
             WebkitBackfaceVisibility: "hidden",
@@ -32,7 +33,7 @@ console.log({flashcard});
           }}
         >
 
-          <div>
+          <div className='flex items-start justify-between gap-2'>
             <div className='bg-slate-100  text-[10px] text-slate-600 rounded px-4 py-1 uppercase'>
               {flashcard?.difficulty}/
             </div>
@@ -55,14 +56,14 @@ console.log({flashcard});
             </button>
           </div>
 
-          <div>
-            <p>
+          <div className='flex-1 flex items-center justify-center px-4 py-6 '>
+            <p className='text-lg font-semibold text-slate-900 text-center leading-relaxed '>
               {flashcard?.question}
             </p>
           </div>
 
-          <div>
-            <RotateCcw className='' strokeWidth={2} />
+          <div className="flex items-center justify-center gap-2 text-xs  text-slate-400 font-medium">
+            <RotateCcw className='w-3.5 h-3.5' strokeWidth={2} />
             <span>
               Click to reveal answer
             </span>
