@@ -95,7 +95,7 @@ const FlashcardManager = ({ documentId }) => {
       const updatedSets = flashcardSets.map((set)=>{
         if(set._id===selectedSet._id){
           const updatedCards=set.cards.map((card)=>
-          card._id===cardId ?   {...card, isStarred: !card.isStarred}:card
+          card._id===cardId ?   {...card, isStarred: !card?.isStarred}:card
           )
           return {...set, cards:updatedCards}
         }
