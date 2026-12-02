@@ -91,6 +91,7 @@ const FlashcardManager = ({ documentId }) => {
 
   const handleToggleStar = async (cardId) => {
     try {
+      console.log({ cardId });
       await flascardService.toggleStar(cardId)
       const updatedSets = flashcardSets.map((set)=>{
         if(set._id===selectedSet._id){
