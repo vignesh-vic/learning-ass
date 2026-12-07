@@ -1,9 +1,11 @@
 import React from 'react'
 import { Award, BarChart2, Link, Play, Trash2 } from 'lucide-react'
 import moment from 'moment'
+
+
 const QuizCard = ({ quiz, onDelete }) => {
     return (
-        <div className=''>
+        <div className='group relative bg-white/80 backdrop-blur-xl border-2 border-slate-200 hover:border-emerald-300 rounded-2xl p-4 transition-all duration-200 hover:shadow-lg hover:shadow-emerald-500/10  flex flex-col justify-between'>
             <button
                 onClick={(e) => {
                     e.stopPropagation()
@@ -63,7 +65,7 @@ const QuizCard = ({ quiz, onDelete }) => {
                                 <span>
 
                                 <Play strokeWidth={2.5} />
-                                Take Quiz
+                                Start Quiz
                                 </span>
                                 <div />
                             </button>
