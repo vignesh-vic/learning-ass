@@ -27,6 +27,8 @@ const QuizManager = ({ documentId }) => {
 
     try {
       const data = await quizService.getQuizzesForDocument(documentId)
+      console.log( data.data ,"hj");
+      
       setQuizzes(data?.data)
     } catch (error) {
       toast.error('Failed to fetch quizzes')
@@ -45,6 +47,8 @@ const QuizManager = ({ documentId }) => {
     }
   }, [documentId])
 
+  console.log({ quizzes });
+  
 
   const handleGenerateQuiz = async (e) => {
     e.preventDefault()
@@ -83,7 +87,7 @@ const QuizManager = ({ documentId }) => {
       return <Spinner />
     }
 
-    if (quizzes.length === 0) {
+    if (quizzes?.length === 0) {
       return (
         <EmptyState
           title="No quizzes found"
