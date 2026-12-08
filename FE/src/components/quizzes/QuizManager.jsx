@@ -7,12 +7,11 @@ import quizService from '../../services/quizService'
 import Spinner from '../common/Spinner'
 import Button from '../common/Button'
 import EmptyState from '../common/EmptyState'
-// import Modal from '../common/Modal'
 import QuizCard from './QuizCard'
 
 const QuizManager = ({ documentId }) => {
 
-  const [quizzes, setQuizzes] = useState([])
+  const [quizzes, setQuizzes] = useState(null)
   const [loading, setLoading] = useState(true)
   const [generating, setGenerating] = useState(false)
   const [isGenerateModalOpen, setIsGenerateModalOpen] = useState(false)
@@ -26,9 +25,7 @@ const QuizManager = ({ documentId }) => {
     setLoading(true)
 
     try {
-      const data = await quizService.getQuizzesForDocument(documentId)
-      console.log( data.data ,"hj");
-      
+      const data = await quizService.getQuizzesForDocument(documentId)      
       setQuizzes(data?.data)
     } catch (error) {
       toast.error('Failed to fetch quizzes')
@@ -83,6 +80,7 @@ const QuizManager = ({ documentId }) => {
 
 
   const renderQuizContent = () => {
+    
     if (loading) {
       return <Spinner />
     }
@@ -100,7 +98,7 @@ const QuizManager = ({ documentId }) => {
 
     return (
       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-3 gap-4">
-        {quizzes?.map((quiz) => {
+        {quizzes?.map((quiz) => 
 
           <QuizCard
             key={quiz?._id}
@@ -108,17 +106,13 @@ const QuizManager = ({ documentId }) => {
             onDelete={handleDeleteRequest}
           />
 
-        }
+        
         )}
       </div>
 
     )
 
   }
-
-
-
-
 
   return (
     <div className="bg-white border-neutral-200 rounded-lg p-6">
