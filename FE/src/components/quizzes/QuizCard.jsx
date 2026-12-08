@@ -4,6 +4,7 @@ import moment from 'moment'
 
 
 const QuizCard = ({ quiz, onDelete }) => {
+    
     return (
         <div className='group relative bg-white/80 backdrop-blur-xl border-2 border-slate-200 hover:border-emerald-300 rounded-2xl p-4 transition-all duration-200 hover:shadow-lg hover:shadow-emerald-500/10  flex flex-col justify-between'>
             <button
@@ -11,15 +12,16 @@ const QuizCard = ({ quiz, onDelete }) => {
                     e.stopPropagation()
                     onDelete(quiz)
                 }}
+                className='absolute top-4  right-4  p-2 text-slate-400 hover:text-rose-500 hover:bg-rose-50 rounded-lg transition-all duration-200 opacity-0 group-hover:opacity-100 '
             >
 
-                <Trash2 strokeWidth={2} />
+                <Trash2 strokeWidth={2}  className='w-4 h-4'/>
             </button>
-            <div>
-                <div>
-                    <div>
-                        <Award strokeWidth={2} />
-                        <span>
+            <div className='space-y-4'>
+                <div className='inline-flex items-center gap-1.5 py-1 rounded-lg text-xs  font-semibold'>
+                    <div className='flex items-center gap-1.5 bg-emerald-50 border border-emerald-200  rounded-lg  px-3 py-1'>
+                        <Award strokeWidth={2} className='w-3.5 h-3.5 text-emerald-600  ' />
+                        <span className='text-emerald-700'>
                             Score: {quiz?.score}
                         </span>
                     </div>
@@ -28,7 +30,8 @@ const QuizCard = ({ quiz, onDelete }) => {
 
                 <div>
                     <h3
-                        title={quiz?.title}
+    className='text-base font-semibold text-slate-900 mb-1 line-clamp-2'  
+title={quiz?.title}
                     >
                         {quiz?.title || `Quiz-${moment(quiz.creadtedAt).format("MMM D, YYYY")}`}
 
