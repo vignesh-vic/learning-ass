@@ -1,6 +1,7 @@
 import React from 'react'
-import { Award, BarChart2, Link, Play, Trash2 } from 'lucide-react'
+import { Award, BarChart2, Play, Trash2 } from 'lucide-react'
 import moment from 'moment'
+import { Link } from 'react-router-dom';
 
 
 const QuizCard = ({ quiz, onDelete }) => {
@@ -56,15 +57,15 @@ const QuizCard = ({ quiz, onDelete }) => {
 
             <div className='mt-2 pt-4 broder-t border-slate-100'>
                 {quiz?.userAnswers?.length > 0 ?
-                    (<Link href={`/quiz/${quiz?._id}/results`}>
+                    (<Link to={`/quizzes/${quiz?._id}/results`}>
                         <button className='group/btn w-full inline-flex items-center justify-center gap-2 h-12 bg-slate-100  hover:bg-slate-200 text-slate-700 font-semibold text-sm rounded-xl  transition-all duration-200 active:scale-95 cursor-pointer'>
                             <BarChart2 className='w-4 h-4' strokeWidth={2.5} />
                             View Results
                         </button>
                     </Link>)
                     : (
-                        <Link href={`/quiz/${quiz?._id}`}>
-                            <button className='group/btn relative w-full h-11 bg-linear-to-r hover:from-emerald-500 hover:to-teal-500 text-white font-semibold text-sm  rounded-xl  transition-all duration-200 shadow-lg shadow-emerald-500/25 active:scale-95 overflow-hidden   '>
+                        <Link to={`/quizzes/${quiz?._id}`}>
+                            <button className='group/btn relative w-full h-11 bg-linear-to-r from-emerald-500 to-teal-500 hover:from-emerald-500 hover:to-teal-500 text-white font-semibold text-sm  rounded-xl  transition-all duration-200 shadow-lg shadow-emerald-500/25 active:scale-95 overflow-hidden   '>
                                 <span className='relative z-10 flex items-center justify-center gap-2'>
 
                                     <Play strokeWidth={2.5}  className='w-4 h-4' />
