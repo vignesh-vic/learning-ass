@@ -89,11 +89,11 @@ const QuizTake = () => {
       <PageHeader title={quiz.title || 'Take Quiz'} />
 
       <div className='mb-6'>
-        <div className='flex justify-between items-center'>
+        <div className='flex items-center justify-between  mb-2'>
           <span className='text-sm font-semibold text-slate-700'>
             Question {currentQuestionIndex + 1} of {quiz.questions.length}
           </span>
-          <span>
+          <span className='text-sm font-medium text-slate-500 '>
             {answerredCount} answered
           </span>
         </div>
@@ -106,14 +106,14 @@ const QuizTake = () => {
         </div>
       </div>
     
-      <div className='bg-white/80 backdrop-blur-xl border-2 border-slate-200  rounded-2xl shadow-xl  shadow-slate-200/50 p-6'>
-        <div className='inline-flex items-center gap-2 px-4 py-2 bg-linear-to-r from-emerald-50 to-teal-50'>
-          <div/>
-          <span>
+      <div className='bg-white/80 backdrop-blur-xl border-2 border-slate-200  rounded-2xl shadow-xl  shadow-slate-200/50 p-6 mb-8'>
+        <div className='inline-flex  items-center gap-2 px-4 py-2 bg-linear-to-r from-emerald-50 to-teal-50 border border-emerald-200 rounded-xl mb-6'>
+          <div className='w-2 h-2 bg-emerald-500 rounded-full  animate-pulse'/>
+          <span className='text-sm  font-semibold text-slate-900  leading-relaxed'>
             Question {currentQuestionIndex +1}
           </span>
         </div>
-          <h3>
+        <h3 className="text-sm font-semibold text-slate-900 leading-relaxed text-left w-full break-words">
             {currentQuestion.question}
           </h3>
       </div>
