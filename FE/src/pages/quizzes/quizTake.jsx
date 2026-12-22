@@ -105,19 +105,107 @@ const QuizTake = () => {
 
         </div>
       </div>
-    
+
       <div className='bg-white/80 backdrop-blur-xl border-2 border-slate-200  rounded-2xl shadow-xl  shadow-slate-200/50 p-6 mb-8'>
         <div className='inline-flex  items-center gap-2 px-4 py-2 bg-linear-to-r from-emerald-50 to-teal-50 border border-emerald-200 rounded-xl mb-6'>
-          <div className='w-2 h-2 bg-emerald-500 rounded-full  animate-pulse'/>
+          <div className='w-2 h-2 bg-emerald-500 rounded-full  animate-pulse' />
           <span className='text-sm  font-semibold text-slate-900  leading-relaxed'>
-            Question {currentQuestionIndex +1}
+            Question {currentQuestionIndex + 1}
           </span>
         </div>
-        <h3 className="text-sm font-semibold text-slate-900 leading-relaxed text-left w-full break-words">
-            {currentQuestion.question}
-          </h3>
+        <h3 className="text-md font-semibold text-slate-900 leading-relaxed text-left w-full break-words">
+          {currentQuestion.question}
+        </h3>
+
+        <div className='space-y-3 mt-6'>
+          {
+            currentQuestion.options.map((option, index) => {
+              const isSelected = selectedAnswers[currentQuestion._id] === index
+              return (
+                <label
+                  key={index}
+                  className={`group relative flex items-center p-3 border-2 rounded-xl cursor-pointer transition-all duration-200 ${isSelected ? 'border-emerald-500 bg-emerald-50 shadow-lg shadow-emerald-500/10' : 'border-slate-200 bg-slate-50/50 hover:border-slate-300  hover:bg-white hover:shadow'}`}
+                >
+                  <input type="radio"
+                    name={`question-${currentQuestion._id}`}
+                    value={index}
+                    checked={isSelected}
+                    onChange={() => handleOptionChange(currentQuestion._id, index)}
+                    className='sr-only'
+                  />
+
+                  <div
+                    className={`shrink-0 w-5 h-5  rounded-full border-2 transition-all duration-200 ${isSelected ? 'border-emerald-500 bg-emerald-500' : 'border-slate-300 bg-white group-hover:border-emerald-400'}`}
+                  >
+                    {
+                      isSelected && (
+                        <div className='w-full h-full flex items-center justify-center'>
+                          <div className='w-2 h-2 bg-white rounded-full' />
+
+                        </div>
+
+                      )
+                    }
+                  </div>
+                  <span className={`ml-4  text-sm font-medium transition-colors duration-200 ${isSelected ? 'text-emerald-900' : 'text-slate-700 group-hover:text-slate-900'}`}>
+                    {option}
+                  </span>
+                  {
+                    isSelected && (
+                      <CheckCircle2
+                        className='ml-auto w-5 h-5 text-emerald-500'
+                        strokeWidth={2.5}
+                      />
+                    )
+                  }
+                </label>
+              )
+            })
+          }
+        </div>
       </div>
 
+      <div>
+        <Button
+          onClick={handlePreviousQuestion}
+          disabled={currentQuestionIndex === 0 || submitting}
+          variant='secondary'
+        >
+          <ChevronLeft strokeWidth={2.5} />
+          Previous
+        </Button>
+        {currentQuestionIndex === quiz.questions.length - 1 ? (
+          <button
+            onClick={handleSubmitQuiz}
+            disabled={submitting}
+          >
+            <span>
+              {submitting ? (
+                <>
+                  <div />
+                  Submitting...
+                </>
+              ) : (
+                <>
+                  <CheckCircle2 strokeWidth={2.5} />
+                  Submit Quiz
+                </>
+              )}
+            </span>
+            <div className='' />
+          </button>
+        ) : (<>
+
+          <Button
+            onClick={handleNextQuestion}
+            disabled={submitting}
+          >
+            Next
+            <ChevronRight strokeWidth={2.5} />
+
+          </Button>
+        </>)}
+      </div>
     </div>
   )
 }
