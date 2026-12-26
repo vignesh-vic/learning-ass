@@ -10,6 +10,7 @@ import AppLayout from './components/layout/AppLayout';
 import DocumentDetailPage from './pages/documents/documentDeatilPage';
 import DocumentListPage from './pages/documents/documentListPage';
 import QuizTake from './pages/quizzes/quizTake';
+import QuizResultPage from './pages/Quizzes/quizResult';
 
 function App() {
 const isAuthenticated = useSelector((state) => state.auth.isAuthenticated);
@@ -67,6 +68,7 @@ return (
       <Route path="/Register" element={<RegisterPage />} />
       <Route path="/documents" element={isAuthenticated ? <AppLayout><DocumentListPage /></AppLayout> : <Navigate to="/login" />} />
       <Route path="/quizzes/:quizId" element={isAuthenticated ? <AppLayout><QuizTake /></AppLayout> : <Navigate to="/login" />} />
+      <Route path="/quizzes/:quizId/results" element={isAuthenticated ? <AppLayout><QuizResultPage /></AppLayout> : <Navigate to="/login" />} />
       </Routes>
     </Router>
   )

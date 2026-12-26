@@ -11,7 +11,6 @@ import Spinner from '../../components/common/Spinner'
 const QuizTake = () => {
 
   const { quizId } = useParams()
-  console.log({ quizId });
 
   const navigate = useNavigate()
   const [quiz, setQuiz] = useState(null)
@@ -53,8 +52,28 @@ const QuizTake = () => {
     }
   }
 
-  const handleSubmitQuiz = () => {
+  const handleSubmitQuiz = async () => {
+    setSubmitting(true)
+    try {
+      const formattedAnswers = Object.keys(selectedAnswers).map(questionId => {
+        const question = quiz.questions?.find(q => q._id === questionId)
+        const questionIndex = quiz.questions?.findIndex(q => q._id === questionId)
+        const optionIndex = selectedAnswers[questionId]
+        const selectedAnswer = question.options[optionIndex]
+        return { questionIndex, selectedAnswer }
 
+
+      })
+      console.log(quizId, formattedAnswers);
+      
+      await quizService.submitQuiz(quizId, formattedAnswers)
+      toast.success("Quiz Submitted successfully!")
+      navigate(`/quizzes/${quizId}/results`)
+    } catch (error) {
+      toast.error(error.message || 'Failed to submit quiz.')
+    } finally {
+      setSubmitting(false)
+    }
   }
 
   if (loading) {
@@ -165,34 +184,35 @@ const QuizTake = () => {
         </div>
       </div>
 
-      <div>
+      <div className='flex items-center justify-between gap-4'>
         <Button
           onClick={handlePreviousQuestion}
           disabled={currentQuestionIndex === 0 || submitting}
           variant='secondary'
         >
-          <ChevronLeft strokeWidth={2.5} />
+          <ChevronLeft strokeWidth={2.5} className='w-4 h-4 group-hover:-translate-0.5' />
           Previous
         </Button>
-        {currentQuestionIndex === quiz.questions.length - 1 ? (
+        {currentQuestionIndex === quiz?.questions?.length - 1 ? (
           <button
             onClick={handleSubmitQuiz}
             disabled={submitting}
+            className='group relative px-8 h-12 bg-linear-to-r from-emerald-500 to-teal-500 hover:from-emerald-600 hover:to-teal-600 text-white font-semibold text-xs rounded-xl  transition-all duration-200 shadow-lg shadow-emerald-500/25 active:scale-95 disabled:cursor-not-allowed disabled:active:scale-100  overflow-hidden'
           >
-            <span>
+            <span className='relative z-10 flex items-center justify-center gap-2'>
               {submitting ? (
                 <>
-                  <div />
+                  <div className='w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin' />
                   Submitting...
                 </>
               ) : (
                 <>
-                  <CheckCircle2 strokeWidth={2.5} />
+                  <CheckCircle2 strokeWidth={2.5} className='w-4 h-4' />
                   Submit Quiz
                 </>
               )}
             </span>
-            <div className='' />
+            <div className='absolute inset-0 bg-linear-to-r from-white/0 via-white/20 to-white/0 -translate-x-full group-hover:translate-x-full transition-transform duration-700' />
           </button>
         ) : (<>
 
@@ -201,10 +221,27 @@ const QuizTake = () => {
             disabled={submitting}
           >
             Next
-            <ChevronRight strokeWidth={2.5} />
+            <ChevronRight strokeWidth={2.5} className='w-4 h-4 group-hover:translate-x-0.5  transition-transform duration-200' />
 
           </Button>
         </>)}
+      </div>
+
+      <div className='mt-0 flex items-center justify-center gap-2 flex-wrap'>
+        {quiz?.questions?.map((_, index) => {
+          const isAnsweredQuestion = selectedAnswers.hasOwnProperty(quiz?.questions[index]?._id)
+          const isCurrent = index === currentQuestionIndex
+          return (
+            <button
+              key={index}
+              onClick={() => setCurrentQuestionIndex(index)}
+              disabled={submitting}
+              className={`w-8 h-8 rounded-lg font-semibold text-xs transition-all duration-200 ${isCurrent ? 'bg-linear-to-r from-emerald-500 to-teal-500 text-white shadow-lg shadow-emerald-500/25 scale-110' : isAnsweredQuestion ? 'bg-emerald-100 text-emerald-700 hover:bg-emerald-200 ' : 'bg-slate-100 text-slate-600 hover:bg-slate-200 '} disabled:opacity-50 disabled:cursor-not-allowed`}
+            >
+              {index + 1}
+            </button>
+          )
+        })}
       </div>
     </div>
   )
