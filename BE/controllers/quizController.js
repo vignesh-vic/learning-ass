@@ -75,7 +75,11 @@ export const submitQuiz = async (req, res, next) => {
 
                 const question = quiz.questions[questionIndex];
 
-                const isCorrect =  selectedAnswer === question.correctAnswer;
+                // correctAnswer is stored as a 1-based index string ("1","2","3","4")
+                // selectedAnswer is the actual option text sent from the frontend
+                const correctIndex = parseInt(question.correctAnswer, 10) - 1;
+                const correctAnswerText = question.options[correctIndex];
+                const isCorrect = selectedAnswer === correctAnswerText;
 
                 if (isCorrect) {
                     correctCount++;
@@ -137,9 +141,10 @@ export const getQuizResults = async (req, res, next) => {
 
         res.status(200).json({ success: true, data: { 
 
-            quiz: {id: quiz._id, document: quiz.documentId, title: quiz.title, score: quiz.score, totalQuestions: quiz.totalQuestions, completedAt: quiz.completedAt }
+            quiz: {id: quiz._id, document: quiz.documentId, title: quiz.title, score: quiz.score, totalQuestions: quiz.totalQuestions, completedAt: quiz.completedAt },
+            results: detailedResults
 
-        }, results: detailedResults });
+        } });
 
     } catch (error) {
         next(error)

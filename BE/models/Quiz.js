@@ -29,7 +29,7 @@ const quizSchema = new mongoose.Schema({
         isCorrect: { type: Boolean, required: true },
         answeredAt: { type: Date, default: Date.now }
     }],
-    scope: { type: Number, default: 0 },
+    score: { type: Number, default: 0 },
     totalQuestions: { type: Number, required: true },
     completedAt: { type: Date, default: null }
 
