@@ -50,9 +50,8 @@ const QuizResultPage = () => {
     }
 
     const { data: { quiz, results: detailResults } } = results
-    console.log('re',data);
     
-    const score = data?.score
+    const score = quiz?.score
     const totalQuestions = detailResults?.length
     const correctAnswers = detailResults?.filter(r => r.isCorrect)?.length
     const incorrectAnswers = totalQuestions - correctAnswers
