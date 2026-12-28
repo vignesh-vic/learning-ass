@@ -88,22 +88,45 @@ const QuizResultPage = () => {
             <PageHeader title={`${quiz.title || 'Quiz'} Results`} />
 
 
-            <div>
-                <div>
-                    <div>
-                        <Trophy strokeWidth={2} />
+            <div className='bg-white/80  backdrop-blur-xl border-2 border-slate-200 rounded-2xl shadow-xl shadow-slate-200/50  p-8 mb-8'>
+                <div className='text-center space-y-6'>
+                    <div className='inline-flex items-center justify-center w-15 h-15 bg-linear-to-br from-emerald-100 to-teal-100 shadow-lg shadow-emerald-50/25'>
+                        <Trophy className='w-7 h-7 text-emerald-600' strokeWidth={2} />
                     </div>
                     <div>
-                        <p>
+                        <p className='text-sm font-semibold text-slate-600  uppercase tracking-wide mb-2'>
                             Your Score
                         </p>
                         <div className={`inline-block text-5xl font-bold bg-linear-to-r ${getScoreColor(score)}  bg-clip-text text-transparent mb-2`}>
                             {score}%
                         </div>
-                        <p>
+                        <p className='text-lg font-medium text-slate-700'>
                             {getScoreMessage(score)}
                         </p>
                     </div>
+
+                    <div>
+                        <div>
+                            <Target strokeWidth={2}/>
+                            <span>
+                                {totalQuestions} Total
+                            </span>
+                        </div>
+                        <div>
+                            <CheckCircle2  strokeWidth={2}/>
+                            <span>
+                                {correctAnswers} Correct
+                            </span>
+                        </div>
+                        <div>
+                            <XCircle strokeWidth={2} />
+
+                        </div>
+                        <span>
+                            {incorrectAnswers} Incorrect
+                        </span>
+                    </div>
+
                 </div>
             </div>
 
